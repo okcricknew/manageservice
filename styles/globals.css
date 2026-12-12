@@ -1,0 +1,922 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #ffffff;
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ==================================
+   MAIN PAGE
+================================== */
+
+.page-shell {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #222;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  display: none;
+}
+
+/* ==================================
+   UPLOAD FORM
+================================== */
+
+.upload-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding: 22px;
+  margin-bottom: 40px;
+  background: #ffffff;
+  border: 1px solid #555;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.upload-panel label {
+  margin-top: 2px;
+  color: #222;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.upload-panel input[type="text"] {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  color: #222;
+  background: #ffffff;
+  border: 1px solid #555;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+.upload-panel input[type="text"]:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 1px #111;
+}
+
+.upload-panel input[type="file"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px;
+  color: #222;
+  background: #ffffff;
+  border: 1px solid #555;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hint {
+  display: none;
+}
+
+/* ==================================
+   BUTTONS
+================================== */
+
+.primary-button,
+.view-button,
+.download-button,
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #222;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.primary-button {
+  align-self: flex-start;
+  min-height: 42px;
+  padding: 7px 15px;
+  color: #ffffff;
+  background: #000000;
+  border-color: #000000;
+}
+
+.primary-button:hover {
+  background: #333333;
+}
+
+.view-button {
+  color: #222;
+  background: #ffffff;
+}
+
+.download-button {
+  color: #222;
+  background: #ffffff;
+}
+
+.delete-button {
+  color: #dc3545;
+  background: #ffffff;
+  border-color: #dc3545;
+}
+
+.view-button:hover,
+.download-button:hover {
+  background: #f3f3f3;
+}
+
+.delete-button:hover {
+  background: #fff4f4;
+}
+
+.primary-button:disabled,
+.download-button:disabled,
+.delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================================
+   MESSAGES
+================================== */
+
+.error-message,
+.success-message {
+  margin: 4px 0;
+  padding: 9px 11px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.error-message {
+  color: #b91c1c;
+  background: #fff1f1;
+  border: 1px solid #f3b4b4;
+}
+
+.success-message {
+  color: #15803d;
+  background: #f0fff4;
+  border: 1px solid #b7e4c7;
+}
+
+/* ==================================
+   UPLOADED DOCUMENTS
+================================== */
+
+.public-section h2 {
+  margin: 0 0 17px;
+  color: #222;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.message {
+  padding: 18px;
+  color: #555;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #777;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.certificate-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+/* ==================================
+   CERTIFICATE CARD
+================================== */
+
+.certificate-card {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #777;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+/*
+  3 columns:
+  1. QR
+  2. Document details
+  3. Buttons
+*/
+
+.certificate-card-content {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==================================
+   QR LEFT
+================================== */
+
+.certificate-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1;
+  grid-row: 1;
+  width: 68px;
+  height: 68px;
+  padding: 2px;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+}
+
+.certificate-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 68px;
+  object-fit: contain;
+}
+
+.qr-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 68px;
+  color: #777;
+  text-align: center;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+/* ==================================
+   DOCUMENT INFORMATION
+================================== */
+
+.certificate-info {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.certificate-info h3 {
+  margin: 0 0 3px;
+  color: #222;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.certificate-filename {
+  margin: 2px 0;
+  color: #666;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.certificate-id {
+  margin: 3px 0;
+  color: #777;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.certificate-url {
+  display: block;
+  max-width: 100%;
+  margin-top: 3px;
+  color: #1769aa;
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* ==================================
+   ACTIONS RIGHT
+================================== */
+
+.certificate-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  grid-column: 3;
+  grid-row: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+}
+
+.certificate-actions .view-button {
+  width: 76px;
+  min-width: 76px;
+}
+
+.certificate-actions .download-button {
+  width: 96px;
+  min-width: 96px;
+}
+
+.certificate-actions .delete-button {
+  width: 68px;
+  min-width: 68px;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+.footer {
+  padding: 22px 10px 10px;
+  margin-top: 25px;
+  color: #777;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* ==================================
+   PDF VIEWER
+================================== */
+
+.pdf-viewer-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.pdf-viewer-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 16px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #777;
+  border-radius: 8px;
+}
+
+.pdf-viewer-title {
+  flex: 1;
+  min-width: 180px;
+}
+
+.pdf-viewer-title h1 {
+  margin: 0;
+  color: #222;
+  font-size: 19px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pdf-viewer-title p {
+  margin: 6px 0 0;
+  color: #666;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pdf-frame-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  min-height: 70vh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.pdf-frame {
+  display: block;
+  width: 100%;
+  height: 78vh;
+  min-height: 550px;
+  border: 0;
+}
+
+.pdf-viewer-page .footer {
+  margin-top: 15px;
+}
+
+.pdf-error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.pdf-error-page h1 {
+  color: #222;
+  font-size: 25px;
+}
+
+.pdf-error-page p {
+  color: #666;
+  font-size: 14px;
+}
+
+.pdf-error-page a {
+  margin-top: 12px;
+  color: #1769aa;
+  font-weight: 600;
+}
+
+/* ==================================
+   DESKTOP
+================================== */
+
+@media (min-width: 761px) {
+  .page-shell {
+    padding: 24px 30px;
+  }
+
+  .certificate-card {
+    padding: 13px 16px;
+  }
+
+  .certificate-card-content {
+    grid-template-columns: 76px minmax(120px, 1fr) auto;
+    column-gap: 14px;
+  }
+
+  .certificate-qr {
+    width: 76px;
+    height: 76px;
+  }
+
+  .certificate-qr img {
+    max-width: 76px;
+  }
+
+  .certificate-info h3 {
+    font-size: 14px;
+  }
+
+  .certificate-filename,
+  .certificate-url {
+    font-size: 11px;
+  }
+}
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 760px) {
+  .page-shell {
+    padding: 18px 14px;
+  }
+
+  .topbar {
+    margin-bottom: 18px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+
+  .upload-panel {
+    padding: 16px;
+    margin-bottom: 32px;
+    gap: 8px;
+    border-radius: 7px;
+  }
+
+  .upload-panel input[type="text"],
+  .upload-panel input[type="file"] {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .primary-button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  .public-section h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .certificate-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .certificate-card {
+    padding: 9px;
+  }
+
+  .certificate-card-content {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    column-gap: 7px;
+  }
+
+  .certificate-qr {
+    width: 58px;
+    height: 58px;
+  }
+
+  .certificate-qr img {
+    max-width: 58px;
+  }
+
+  .qr-placeholder {
+    height: 58px;
+    font-size: 8px;
+  }
+
+  .certificate-info h3 {
+    font-size: 12px;
+  }
+
+  .certificate-filename,
+  .certificate-url {
+    font-size: 10px;
+  }
+
+  .certificate-id {
+    font-size: 9px;
+  }
+
+  .certificate-actions {
+    gap: 4px;
+  }
+
+  .certificate-actions .view-button {
+    width: 48px;
+    min-width: 48px;
+  }
+
+  .certificate-actions .download-button {
+    width: 61px;
+    min-width: 61px;
+  }
+
+  .certificate-actions .delete-button {
+    width: 46px;
+    min-width: 46px;
+  }
+
+  .certificate-actions .view-button,
+  .certificate-actions .download-button,
+  .certificate-actions .delete-button {
+    min-height: 36px;
+    padding: 4px;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pdf-viewer-page {
+    padding: 10px;
+  }
+
+  .pdf-viewer-header {
+    padding: 12px;
+  }
+
+  .pdf-frame {
+    height: 72vh;
+    min-height: 450px;
+  }
+}
+
+/* ==================================
+   SMALL MOBILE
+================================== */
+
+@media (max-width: 360px) {
+  .page-shell {
+    padding: 14px 9px;
+  }
+
+  .certificate-card {
+    padding: 7px;
+  }
+
+  .certificate-card-content {
+    grid-template-columns: 51px minmax(0, 1fr) auto;
+    column-gap: 5px;
+  }
+
+  .certificate-qr {
+    width: 51px;
+    height: 51px;
+  }
+
+  .certificate-qr img {
+    max-width: 51px;
+  }
+
+  .certificate-actions {
+    gap: 3px;
+  }
+
+  .certificate-actions .view-button {
+    width: 43px;
+    min-width: 43px;
+  }
+
+  .certificate-actions .download-button {
+    width: 54px;
+    min-width: 54px;
+  }
+
+  .certificate-actions .delete-button {
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .certificate-actions .view-button,
+  .certificate-actions .download-button,
+  .certificate-actions .delete-button {
+    font-size: 9px;
+    padding: 3px;
+  }
+
+  .certificate-info h3 {
+    font-size: 11px;
+  }
+
+  .certificate-filename,
+  .certificate-url {
+    font-size: 9px;
+  }
+  }
+
+
+/* ==================================
+   PUBLIC HOMEPAGE
+================================== */
+
+.home-page {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px clamp(16px, 5vw, 72px);
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #173b76;
+}
+
+.home-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #1747a5;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.home-brand div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-brand strong {
+  font-size: 17px;
+}
+
+.home-brand span:last-child {
+  color: #526174;
+  font-size: 12px;
+}
+
+.home-login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 104px;
+  min-height: 42px;
+  padding: 8px 20px;
+  border-radius: 5px;
+  color: #ffffff;
+  background: #1747a5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-login-button:hover {
+  background: #10377f;
+}
+
+.home-reference-section {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.home-reference-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-footer {
+  padding: 18px 12px;
+  color: #667085;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* ==================================
+   ADMIN LOGIN AND SESSION CONTROLS
+================================== */
+
+.auth-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: #f4f6fa;
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid #e1e5eb;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+  color: #1f2937;
+  font-size: 24px;
+}
+
+.auth-card label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #1747a5;
+  box-shadow: 0 0 0 3px rgba(23, 71, 165, 0.12);
+}
+
+.auth-card .primary-button {
+  align-self: stretch;
+  margin-top: 6px;
+}
+
+.back-link {
+  color: #1747a5;
+  text-align: center;
+  font-size: 13px;
+}
+
+.logout-button {
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid #b42318;
+  border-radius: 5px;
+  color: #b42318;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #fff4f2;
+}
+
+@media (max-width: 600px) {
+  .home-header {
+    padding: 11px 13px;
+  }
+
+  .home-brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+  }
+
+  .home-brand strong {
+    font-size: 14px;
+  }
+
+  .home-brand span:last-child {
+    font-size: 10px;
+  }
+
+  .home-login-button {
+    min-width: 82px;
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 13px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+  }
+  
