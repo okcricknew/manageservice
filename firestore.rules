@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /documents/{documentId} {
+      // Uploaded PDF ki details sabhi visitors dekh sakte hain.
+      allow read: if true;
+
+      // Browser se direct upload, edit aur delete allowed nahi.
+      // Ye operations secure server API se karenge.
+      allow create, update, delete: if false;
+    }
+
+    // Baaki Firestore collections private rahengi.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
