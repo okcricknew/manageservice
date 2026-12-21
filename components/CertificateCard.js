@@ -28,11 +28,18 @@ export default function CertificateCard({
       }
 
       try {
+        const title = String(item.title || "Untitled Document")
+          .replace(/[\r\n]+/g, " ")
+          .trim();
+        const fileName = String(item.fileName || "document.pdf")
+          .replace(/[\r\n]+/g, " ")
+          .trim();
         const pdfUrl = `${window.location.origin}/${encodeURIComponent(
-          item.fileName
+          fileName
         )}?download=1`;
+        const qrContent = `${title}\n${fileName}\n${pdfUrl}`;
 
-        const qrData = await QRCode.toDataURL(pdfUrl, {
+        const qrData = await QRCode.toDataURL(qrContent, {
           errorCorrectionLevel: "H",
           margin: 2,
           width: 320,
