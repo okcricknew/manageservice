@@ -23,7 +23,7 @@ export default function CertificateCard({
         return;
       }
 
-      if (!item?.fileName || typeof window === "undefined") {
+      if (!item?.id || typeof window === "undefined") {
         return;
       }
 
@@ -31,12 +31,10 @@ export default function CertificateCard({
         const title = String(item.title || "Untitled Document")
           .replace(/[\r\n]+/g, " ")
           .trim();
-        const fileName = String(item.fileName || "document.pdf")
-          .replace(/[\r\n]+/g, " ")
-          .trim();
+        const documentId = String(item.id).trim();
         const pdfUrl = `${window.location.origin}/${encodeURIComponent(
-          fileName
-        )}?download=1`;
+          documentId
+        )}`;
         const qrContent = `${title}\n${pdfUrl}`;
 
         const qrData = await QRCode.toDataURL(qrContent, {
@@ -67,7 +65,7 @@ export default function CertificateCard({
     return () => {
       cancelled = true;
     };
-  }, [item?.fileName, initialQr]);
+  }, [item?.id, item?.title, initialQr]);
 
   function downloadQR() {
     if (!qr) return;
