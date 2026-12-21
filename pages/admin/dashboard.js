@@ -16,12 +16,10 @@ function createQRContent(item, origin) {
   const title = String(item?.title || "Untitled Document")
     .replace(/[\r\n]+/g, " ")
     .trim();
-  const fileName = String(item?.fileName || "document.pdf")
-    .replace(/[\r\n]+/g, " ")
-    .trim();
-  const pdfUrl = `${origin}/${encodeURIComponent(fileName)}?download=1`;
+  const documentId = String(item?.id || "").trim();
+  const pdfUrl = `${origin}/${encodeURIComponent(documentId)}`;
 
-  // Keep only the document title and URL; URL stays on its own line.
+  // Keep only the document title and unique document URL.
   return `${title}\n${pdfUrl}`;
 }
 
@@ -75,7 +73,7 @@ export async function getServerSideProps({ req }) {
 
         let initialQr = "";
 
-        if (origin && item.fileName) {
+        if (origin && item.id) {
           try {
             const qrContent = createQRContent(item, origin);
 
