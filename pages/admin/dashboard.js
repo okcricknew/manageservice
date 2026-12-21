@@ -21,8 +21,8 @@ function createQRContent(item, origin) {
     .trim();
   const pdfUrl = `${origin}/${encodeURIComponent(fileName)}?download=1`;
 
-  // Keep the URL on its own final line for scanner link detection.
-  return `${title}\n${fileName}\n${pdfUrl}`;
+  // Keep only the document title and URL; URL stays on its own line.
+  return `${title}\n${pdfUrl}`;
 }
 
 export async function getServerSideProps({ req }) {
